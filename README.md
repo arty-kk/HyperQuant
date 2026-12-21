@@ -2,6 +2,14 @@
 
 HyperQuant is an open-source, memory-first compression stack for teams that are hitting a real resident-memory limit in vector, long-context, replay, or session-state workloads.
 
+## Repository profile
+
+Use the [CLI](hyperquant/cli.py) for local experiments and the [FastAPI app](hyperquant/api/app.py) for serving. Choose a [route](#routes) based on the input. [Bundle I/O](hyperquant/bundle.py) handles codebook artifacts, [resident tiering](hyperquant/resident_tier.py) manages the hot window, and [guarantees](hyperquant/guarantee.py) define checks on the result.
+
+Start with [Python 3.10+](pyproject.toml) and the [quick start](#quick-start). From the repository root, `make test` runs pytest. `make ci-check` also builds the native extension and distribution and exercises proof packaging by default. See the [Makefile](Makefile) for individual benchmarks and [evidence](#evidence) for the scope of reported results.
+
+## Scope
+
 It is not positioned as a universal “better quantizer.” The product goal is narrower and more useful:
 
 > reduce resident memory in a way that can be measured, reproduced, and rolled out safely.
